@@ -5,19 +5,12 @@ def parser(filename: str = "data.txt") -> list[str]:
         return list(file.read())
 
 def solver(data: list[str]) -> int:
-    mapping = {
-        'r' : 0,
-        'o' : 1,
-        'y' : 2,
-        'g' : 3,
-        'b' : 4,
-        'v' : 5,
-    }
+    mapping = "roygbv"
     ch = 'r'
     count = 0
     for next_ch in data:
-        p1 = mapping[ch]
-        p2 = mapping[next_ch]
+        p1 = mapping.index(ch)
+        p2 = mapping.index(next_ch)
         if p2 < p1:
             count += (len(mapping) - p1) + p2
         elif p2 > p1:
